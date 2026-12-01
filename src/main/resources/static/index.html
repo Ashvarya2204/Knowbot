@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KnowBot - Personal Knowledge Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">K</span>
+            <div>
+                <b>KnowBot</b>
+                <small>Personal knowledge assistant</small>
+            </div>
+        </div>
+
+        <button class="new-chat" id="newChat">
+            + New conversation
+        </button>
+        
+        <div class="chat-history">
+    <h3>Chat History</h3>
+
+    <div id="conversationList">
+        <p class="history-empty">No conversations yet.</p>
+    </div>
+</div>
+
+        <section>
+            <div class="section-title">
+                <div>
+                    <small>YOUR KNOWLEDGE</small>
+                    <h2>Documents</h2>
+                </div>
+                <span class="count" id="docCount">0</span>
+            </div>
+
+            <label class="upload" for="fileInput">
+                <span class="upload-icon">↑</span>
+                <b>Add a document</b>
+                <small>PDF, DOCX or TXT · Max 10 MB</small>
+                <input id="fileInput" type="file"
+                       accept=".pdf,.docx,.txt">
+            </label>
+
+            <p id="uploadStatus" class="status"></p>
+
+            <div id="documentList" class="documents">
+                <p class="empty">
+                    Your uploaded documents will appear here.
+                </p>
+            </div>
+        </section>
+
+        <div class="connection">
+            <i id="connectionDot"></i>
+            KnowBot API
+            <span id="connectionStatus">Checking...</span>
+        </div>
+
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <small>YOUR PRIVATE KNOWLEDGE SPACE</small>
+                <h1>Ask your documents</h1>
+            </div>
+
+            <span class="model">● Gemini · RAG</span>
+        </header>
+
+        <section class="chat" id="chat">
+
+            <!-- Welcome Screen -->
+            <div class="welcome" id="welcome">
+
+                <div class="spark">✳</div>
+
+                <small>WELCOME TO KNOWBOT</small>
+
+                <h2>
+                    Your documents.<br>
+                    <em>Your answers.</em>
+                </h2>
+
+                <p>
+                    Upload your notes, resume or study material,
+                    then ask questions. KnowBot searches your
+                    documents and uses their content to answer.
+                </p>
+
+                <div class="suggestions">
+
+                    <button data-question="Summarize my uploaded documents.">
+                        <b>✧ Summarize my documents</b>
+                        <small>Get a quick overview of your files</small>
+                    </button>
+
+                    <button data-question="What technical skills are mentioned in my resume?">
+                        <b>⌕ Find key information</b>
+                        <small>Ask about skills, topics or details</small>
+                    </button>
+
+                    <button data-question="What information is available in my uploaded documents?">
+                        <b>▤ Explore my knowledge</b>
+                        <small>Discover what your documents contain</small>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="messages" class="messages"
+                 aria-live="polite"></div>
+
+        </section>
+
+        <!-- Chat Input -->
+        <footer class="composer-wrap">
+
+            <form id="questionForm" class="composer">
+
+                <textarea
+                    id="questionInput"
+                    rows="1"
+                    placeholder="Ask anything about your uploaded documents..."
+                    required>
+                </textarea>
+
+                <button id="sendButton" type="submit">
+                    ↑
+                </button>
+
+            </form>
+
+            <p>
+                KnowBot answers using information retrieved
+                from your uploaded documents.
+            </p>
+
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
